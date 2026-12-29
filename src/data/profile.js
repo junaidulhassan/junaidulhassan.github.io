@@ -4,7 +4,7 @@
 export const profile = {
   name: 'Junaid Ul Hassan',
   initials: 'JH',
-  title: 'Software Engineer (ML/AI)\u00a0| AI Research Enthusiast',
+  title: 'Software Engineer (ML/AI)\u00a0',
   jobTitle: 'Software Engineer (ML/AI)',
   location: 'Pakistan',
   email: 'junaidulhassan029@gmail.com',
@@ -30,14 +30,14 @@ export const profile = {
   ],
 
   about: [
-    "I graduated with a Bachelor's degree in Software Engineering from the National University of Modern Languages (NUML), Islamabad, with a CGPA of 3.41/4.00.",
+    "I graduated with a Bachelor's degree in Software Engineering.",
     'My professional experience includes developing AI-powered applications, multi-agent systems, intelligent automation software and machine learning solutions. I have worked on systems involving retrieval-augmented generation, LLM integration, agentic workflows, model evaluation, information retrieval and predictive modelling.',
     'Through practical engineering experience, I have become particularly interested in understanding the limitations of AI systems and improving their reliability in real-world applications.',
     'I am interested in pursuing research in trustworthy AI, LLM evaluation, hallucination detection, uncertainty estimation and reliable agentic systems.',
   ],
 
   contactNote:
-    'I would be glad to hear from researchers and prospective supervisors working on trustworthy AI, LLM evaluation or agentic systems. Email is the best way to reach me.',
+    'I would be glad to hear from people working on trustworthy AI, LLM evaluation or agentic systems. Email is the best way to reach me.',
 
   languages: [
     { name: 'Urdu', level: 'Native' },
