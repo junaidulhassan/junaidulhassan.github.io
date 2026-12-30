@@ -4,24 +4,31 @@ import { researchInterests } from '../data/research.js'
 
 const projectsById = new Map(projects.map((project) => [project.id, project]))
 
+// Hairline grid: the container colour shows through the 1px gaps. The first
+// interest spans the full width, so an odd number of entries fills every cell.
 export default function Research() {
+  const leadSpans = researchInterests.length % 2 === 1
+
   return (
     <Section id="research" title="Research interests">
-      <div className="divide-y divide-line">
-        {researchInterests.map(({ title, topics, relatedProjects }) => (
-          <div key={title} className="grid gap-x-8 gap-y-3 py-7 first:pt-0 last:pb-0 sm:grid-cols-[15rem_minmax(0,1fr)]">
-            <h3 className="text-lg font-semibold leading-snug tracking-tight">{title}</h3>
-            <div>
-              <ul className="space-y-1">
+      <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
+        {researchInterests.map(({ title, topics, relatedProjects }, index) => {
+          const wide = leadSpans && index === 0
+          return (
+            <li key={title} className={`flex flex-col bg-paper p-5 sm:p-6 ${wide ? 'sm:col-span-2' : ''}`}>
+              <h3 className="text-lg font-semibold leading-snug tracking-tight">{title}</h3>
+              <ul className={`mb-4 mt-3 space-y-1 ${wide ? 'gap-x-12 sm:columns-2' : ''}`}>
                 {topics.map((topic) => (
-                  <li key={topic}>{topic}</li>
+                  <li key={topic} className="break-inside-avoid">
+                    {topic}
+                  </li>
                 ))}
               </ul>
               <RelatedProjects ids={relatedProjects} />
-            </div>
-          </div>
-        ))}
-      </div>
+            </li>
+          )
+        })}
+      </ul>
     </Section>
   )
 }
@@ -31,7 +38,7 @@ function RelatedProjects({ ids }) {
   if (related.length === 0) return null
 
   return (
-    <p className="mt-3 text-[0.9375rem] text-muted">
+    <p className="mt-auto text-[0.9375rem] text-muted">
       Related work:{' '}
       {related.map((project, index) => (
         <span key={project.id}>
